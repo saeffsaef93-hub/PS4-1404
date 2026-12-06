@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS4 14.04 Project</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: white;
+  background: linear-gradient(150deg,#020b27,#0759b8,#020617);
+  min-height: 100vh;
+}
+header {
+  padding: 24px 15px;
+  text-align: center;
+  background: #06132de8;
+  border-bottom: 1px solid #168bff;
+}
+header h1 { margin: 0; font-size: 25px; }
+header p { color: #a8d8ff; }
+main { max-width: 480px; margin: auto; padding: 18px; }
+.card {
+  background: #081b39ed;
+  border: 1px solid #187be9;
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: 0 0 18px #0077ff25;
+}
+h2 { color: #78c7ff; }
+input, button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 9px;
+  font-size: 16px;
+  margin-top: 10px;
+}
+input { border: 0; color: #111; }
+button {
+  background: #087cff;
+  color: white;
+  font-weight: bold;
+  border: 0;
+}
+#result {
+  margin-top: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+a { color: #83d4ff; }
+footer {
+  text-align: center;
+  padding: 20px;
+  font-size: 12px;
+  color: #c0d8f5;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🎮 PS4 14.04 PROJECT</h1>
+  <p>Firmware Research & Compatibility</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>Firmware Checker</h2>
+    <p>Enter your console firmware version.</p>
+    <input id="fw" value="14.04"
+      placeholder="Example: 14.04">
+    <button onclick="check()">CHECK VERSION</button>
+    <div id="result" aria-live="polite">
+      Ready to check.
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>GoldHEN Compatibility</h2>
+    <p>
+      Compatibility must be verified for the exact
+      firmware version. This website does not run
+      exploits or load jailbreak payloads.
+    </p>
+    <a href="https://github.com/GoldHEN/GoldHEN"
+       target="_blank" rel="noopener noreferrer">
+       Official GoldHEN project
+    </a>
+  </section>
+
+  <section class="card">
+    <h2>My Research</h2>
+    <p>Project: PS4 firmware 14.04</p>
+    <p>Status: Research in progress</p>
+    <p>Goal: Document verified compatibility.</p>
+  </section>
+</main>
+
+<footer>
+  Unofficial community project · Not affiliated with Sony
+</footer>
+
+<script>
+function check() {
+  const version = document.getElementById("fw")
+    .value.trim();
+  const result = document.getElementById("result");
+
+  if (!/^\d{1,2}\.\d{1,2}$/.test(version)) {
+    result.textContent =
+      "Enter a version such as 14.04.";
+    return;
+  }
+
+  result.textContent =
+    "Firmware entered: " + version +
+    ". Compatibility has not been verified by this tool. " +
+    "Consult reliable project documentation for this exact version.";
+}
+</script>
+</body>
+</html>
